@@ -7,6 +7,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
   color: #e2e8f0;
   font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
 }

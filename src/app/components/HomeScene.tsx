@@ -488,6 +488,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing) return;
       if (chatActiveRef.current) return;
       if (e.key === 'Enter') {
         chatActiveRef.current = true;
@@ -615,8 +616,9 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
             value={chatInput}
             onChange={e => setChatInput(e.target.value)}
             onKeyDown={e => {
-              if (e.key === 'Enter')  { e.preventDefault(); sendChat(); }
-              if (e.key === 'Escape') { setChatMode(false); setChatInput(''); }
+              if (e.isComposing) return;
+              if (e.key === 'Enter')  { e.preventDefault(); e.stopPropagation(); sendChat(); }
+              if (e.key === 'Escape') { e.stopPropagation(); setChatMode(false); setChatInput(''); }
             }}
             maxLength={40}
             placeholder="메시지 입력... (Enter 전송, ESC 취소)"
