@@ -209,7 +209,6 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
 
   useEffect(() => {
     chatActiveRef.current = chatMode;
-    if (chatMode) chatInputRef.current?.focus();
   }, [chatMode]);
 
   const sendChat = useCallback(() => {
@@ -490,7 +489,10 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (chatActiveRef.current) return;
-      if (e.key === 'Enter') setChatMode(true);
+      if (e.key === 'Enter') {
+        chatActiveRef.current = true;
+        setChatMode(true);
+      }
     };
 
     const onResize = () => {
@@ -609,6 +611,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
         }}>
           <input
             ref={chatInputRef}
+            autoFocus
             value={chatInput}
             onChange={e => setChatInput(e.target.value)}
             onKeyDown={e => {

@@ -452,11 +452,11 @@ export function PlaygroundOverlay({ onClose }: Props) {
         </div>
       )}
 
-      <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
 
         {/* ── 목록 ─────────────────────────────────────────────────────────── */}
         {viewMode === 'list' && (
-          <div style={{ flex: 1, overflowY: 'auto', padding: '0 24px' }}>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '0 24px', minHeight: 0 }}>
             {tab !== 'all' && (
               <div style={{ padding: '12px 0', display: 'flex', justifyContent: 'flex-end' }}>
                 <button onClick={handleClickCreate} className="overlay-btn-primary" style={{ fontSize: 13, padding: '6px 14px' }}>
@@ -501,7 +501,7 @@ export function PlaygroundOverlay({ onClose }: Props) {
 
         {/* ── 상세 ─────────────────────────────────────────────────────────── */}
         {viewMode === 'detail' && activePost && (
-          <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', minHeight: 0 }}>
             <div style={{ marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid #1e1e3a' }}>
               <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>{activePost.title}</h3>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 8 }}>
@@ -544,7 +544,7 @@ export function PlaygroundOverlay({ onClose }: Props) {
 
         {/* ── 작성 / 수정 폼 ───────────────────────────────────────────────── */}
         {(viewMode === 'create' || viewMode === 'edit') && (
-          <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', minHeight: 0 }}>
             <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>{viewMode === 'create' ? '글 작성' : '글 수정'}</h3>
 
             {isAdminTab && (
