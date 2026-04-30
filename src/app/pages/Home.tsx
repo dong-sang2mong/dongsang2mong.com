@@ -211,7 +211,7 @@ export function Home() {
               onClick={e => { if (e.target === e.currentTarget) handleOverlayClose(); }}
             >
               <div style={{
-                width: '100%', maxWidth: 860, maxHeight: '85vh',
+                width: '100%', maxWidth: 860, height: '85vh',
                 background: '#0d0d1f', border: '1px solid #2d2d4e',
                 borderRadius: 16, overflow: 'hidden',
                 display: 'flex', flexDirection: 'column',

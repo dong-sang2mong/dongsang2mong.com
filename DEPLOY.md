@@ -45,10 +45,11 @@
 
    | 키 | 값 |
    |---|---|
-   | `VITE_SOCKET_URL` | `https://dongsangimong-server.onrender.com` |
+   | `VITE_SOCKET_URL` | `https://dongsang2mong.onrender.com` |
 
 8. **Deploy** → 완료되면 Vercel URL 메모  
    예: `https://my-app.vercel.app`
+   https://dongsang2mong.vercel.app/
 
 ---
 

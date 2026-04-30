@@ -14,6 +14,7 @@ interface Props {
 
 interface RemotePlayer {
   group: THREE.Group;
+  bodyMesh: THREE.Mesh;
   bubbleSprite: THREE.Sprite | null;
   targetPos: THREE.Vector3;
   message: string | null;
@@ -208,7 +209,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
 
   useEffect(() => {
     chatActiveRef.current = chatMode;
-    if (chatMode) setTimeout(() => chatInputRef.current?.focus(), 10);
+    if (chatMode) chatInputRef.current?.focus();
   }, [chatMode]);
 
   const sendChat = useCallback(() => {
@@ -421,7 +422,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
           group.add(ns);
           group.position.set(data.targetPosition.x, 0, data.targetPosition.z);
           scene.add(group);
-          remotePlayers.set(id, { group, bubbleSprite: null, targetPos: new THREE.Vector3(data.targetPosition.x, 0, data.targetPosition.z), message: null });
+          remotePlayers.set(id, { group, bodyMesh: group.children[0] as THREE.Mesh, bubbleSprite: null, targetPos: new THREE.Vector3(data.targetPosition.x, 0, data.targetPosition.z), message: null });
         }
         const rp = remotePlayers.get(id)!;
         rp.targetPos.set(data.targetPosition.x, 0, data.targetPosition.z);
@@ -537,17 +538,27 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
       camera.position.copy(smoothCam);
       camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z);
 
-      // Remote players lerp
+      // Remote players – same speed & threshold as local player
       remotePlayers.forEach((rp) => {
         const cur = rp.group.position;
         const rdx = rp.targetPos.x - cur.x;
         const rdz = rp.targetPos.z - cur.z;
-        const rd  = rdx * rdx + rdz * rdz;
-        if (rd > 0.0001) {
-          cur.x += rdx * 0.1;
-          cur.z += rdz * 0.1;
-          const rdist = Math.sqrt(rd);
-          rp.group.rotation.y = Math.atan2(-rdx / rdist, -rdz / rdist);
+        const rdist = Math.hypot(rdx, rdz);
+        if (rdist > 0.08) {
+          const step = Math.min(speed * dt, rdist);
+          cur.x += (rdx / rdist) * step;
+          cur.z += (rdz / rdist) * step;
+          // Smooth rotation toward movement direction
+          const targetAngle = Math.atan2(-rdx / rdist, -rdz / rdist);
+          let da = targetAngle - rp.group.rotation.y;
+          while (da >  Math.PI) da -= 2 * Math.PI;
+          while (da < -Math.PI) da += 2 * Math.PI;
+          rp.group.rotation.y += da * Math.min(1, 10 * dt);
+          // Walk animation (body bobbing)
+          rp.bodyMesh.position.y = 0.7 + Math.sin(now * 0.01) * 0.04;
+        } else {
+          // Idle – reset body to rest position
+          rp.bodyMesh.position.y = 0.7;
         }
       });
 
