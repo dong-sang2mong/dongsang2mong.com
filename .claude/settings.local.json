@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash([ -d \"C:/Users/dhlee/Desktop/web/node_modules\" ])",
+      "Bash(pnpm --version)",
+      "Bash(npx pnpm:*)",
+      "Bash(pnpm approve-builds:*)",
+      "Bash(pnpm dev:*)",
+      "Bash(curl:*)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm run:*)",
+      "Bash(pnpm build *)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(npm install *)",
+      "Bash(pnpm install *)",
+      "Bash(node -e \"require\\('C:\\\\\\\\Users\\\\\\\\dhlee\\\\\\\\Desktop\\\\\\\\web\\\\\\\\server\\\\\\\\index.js'\\)\")",
+      "Bash(node index.js)",
+      "Bash(pnpm exec *)",
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "Bash(npm run *)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)"
+    ]
+  }
+}
