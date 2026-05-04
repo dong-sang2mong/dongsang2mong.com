@@ -58,7 +58,7 @@ export const MODEL_CONFIGS: ModelConfig[] = [
     type: 'project',
     label: '프로젝트',
     path: '/models/project.glb',
-    position: [8, 0, -7],
+    position: [10, 0, -8],
     scale: 5,
     rotation: [0, -Math.PI / 6, 0],
     labelOffset: 5,
