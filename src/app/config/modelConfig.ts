@@ -59,7 +59,7 @@ export const MODEL_CONFIGS: ModelConfig[] = [
     label: '프로젝트',
     path: '/models/project.glb',
     position: [13, 0, -6],
-    scale: 1,
+    scale: 5,
     labelOffset: 5,
     fallbackColor: 0x4a7fcb,
     fallbackSize: [6, 4, 1],
