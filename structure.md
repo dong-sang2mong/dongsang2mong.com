@@ -14,6 +14,42 @@
 
 ---
 
+## public/ 내부 구조
+
+빌드 없이 그대로 서빙되는 정적 파일 폴더. Vite가 `public/` 안의 파일을 루트 경로(`/`)로 노출함.
+
+```
+public/
+├── models/          ← 3D 씬에서 사용하는 GLB 모델 파일 (현재 비어 있음 — 추가 예정)
+│   └── *.glb        ← modelConfig.ts의 path 값과 파일명이 일치해야 함
+└── images/
+    └── team/        ← 팀원 프로필 사진 (aboutData.ts의 photo 경로와 매핑)
+```
+
+> 3D 모델이나 팀 사진을 교체할 때는 이 폴더의 파일만 바꾸면 됨.
+
+---
+
+## server/ 내부 구조
+
+프론트엔드와 완전히 분리된 별도 Node.js 서버. 멀티플레이 기능만 담당.
+
+```
+server/
+├── index.js          ← 서버 전체 로직 (Express + Socket.IO)
+│                        - join: 플레이어 입장 처리
+│                        - move: 위치 동기화 브로드캐스트
+│                        - chat: 채팅 메시지 + 10초 TTL
+│                        - disconnect: 퇴장 처리
+│                        - CORS 설정 (로컬 5173, 5175 + CLIENT_URL 환경변수)
+├── package.json      ← 서버 전용 의존성 (express, socket.io)
+└── package-lock.json
+```
+
+> Firebase DB 로직은 넣지 않음. DB는 클라이언트(src/lib/)에서 직접 처리.
+
+---
+
 ## src/ 내부 구조
 
 ```
