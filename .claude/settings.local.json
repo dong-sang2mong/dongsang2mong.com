@@ -25,7 +25,21 @@
       "Bash(git add *)",
       "Bash(git config *)",
       "Bash(git commit -m ' *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\" -Force -Recurse -Depth 0)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(Format-Table -AutoSize)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\" -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\\\\src\" -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Sort-Object)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\" -Force | Select-Object Name, @{n='Type';e={if\\($_.PSIsContainer\\){'[DIR]'}else{'[FILE]'}}} | Format-Table -AutoSize)",
+      "PowerShell(\\(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\\\\public\" -ErrorAction SilentlyContinue | Measure-Object\\).Count)",
+      "PowerShell(\\(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\\\\server\" -ErrorAction SilentlyContinue | Measure-Object\\).Count)",
+      "PowerShell(\\(Get-ChildItem -Path \"C:\\\\Users\\\\dhlee\\\\Desktop\\\\web\\\\guidelines\" -ErrorAction SilentlyContinue | Measure-Object\\).Count)",
+      "PowerShell(Get-ChildItem *)",
+      "Bash(git commit *)"
     ]
   }
 }

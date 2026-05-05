@@ -4,9 +4,9 @@ import { Mail, Phone, MapPin, CheckCircle } from 'lucide-react';
 import { addContactMessage } from '../../lib/contact';
 
 const CONTACT_INFO = [
-  { icon: Mail,    label: '이메일', value: 'contact@dongsang.com' },
-  { icon: Phone,   label: '전화',   value: '02-1234-5678' },
-  { icon: MapPin,  label: '주소',   value: '서울특별시 강남구' },
+  { icon: Mail,    label: '이메일', value: 'dhlee9255@naver.com' },
+  { icon: Phone,   label: '전화',   value: '010-5920-1817' },
+  { icon: MapPin,  label: '주소',   value: '서울특별시 관악구' },
 ];
 
 export function Contact() {

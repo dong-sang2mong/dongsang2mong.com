@@ -77,7 +77,7 @@ export function Home() {
           <div style={{ textAlign: 'center', zIndex: 1, padding: '0 24px', minWidth: 320 }}>
             <div style={{ fontSize: 13, letterSpacing: '0.3em', color: '#6366f1', marginBottom: 20, textTransform: 'uppercase' }}>Welcome to</div>
             <h1 style={{ fontSize: 'clamp(48px, 8vw, 96px)', fontWeight: 800, letterSpacing: '-0.03em', color: '#fff', marginBottom: 16, lineHeight: 1 }}>동상이몽</h1>
-            <p style={{ fontSize: 'clamp(14px, 2vw, 18px)', color: '#94a3b8', marginBottom: 48, lineHeight: 1.6 }}>이상헌과 이동현의 3D 인터랙티브 공간</p>
+            <p style={{ fontSize: 'clamp(14px, 2vw, 18px)', color: '#94a3b8', marginBottom: 48, lineHeight: 1.6 }}>웹 공간을 멀티플레이 3D메타버스로</p>
 
             {!showEntry ? (
               <>
