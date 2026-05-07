@@ -18,7 +18,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: '이상헌',
     role: 'Co-Founder',
-    imageUrl: '/images/etc/laura-cros-WmLT_IyZ1e8-unsplash.jpg',
+    imageUrl: '/images/team/KakaoTalk_20260508_081744746.jpg',
     keywords: ['개발', '구현', 'AI'],
     description:
       '하고 싶은거만 합니다.',
