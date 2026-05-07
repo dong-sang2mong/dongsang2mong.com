@@ -47,7 +47,9 @@ feature/firebase-comments
 fix/socket-connection
 
 ## 2. Development Workflow
-1. 최신 코드 가져오기
+1. 최신 코드 가져오기(해야됨 항상)
+   - git branch
+   - git fetch origin
    - git checkout main
    - git pull origin main
 
