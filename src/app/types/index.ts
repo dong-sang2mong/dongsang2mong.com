@@ -1,6 +1,9 @@
+import type { PlaygroundCategoryKey } from '../config/playgroundCategories';
+
 export type AdminKey = 'sangheon' | 'donghyeon';
 export type PostAuthor = AdminKey | 'guest';
-export type PostSubCategory = 'notice' | 'cs' | 'life' | 'research' | 'general';
+/** 게시판 글의 카테고리 — 작성자별 카테고리는 src/app/config/playgroundCategories.ts에서 관리 */
+export type PostSubCategory = PlaygroundCategoryKey | 'general';
 export type OverlayType = 'about_sh' | 'about_dh' | 'gallery' | 'project' | 'playground' | 'contact' | 'guestbook';
 
 export interface PostComment {

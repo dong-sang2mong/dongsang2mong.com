@@ -304,12 +304,14 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
     const loader = new GLTFLoader();
 
     MODEL_CONFIGS.forEach(config => {
+      const interactive = config.interactive !== false;
+
       // Root group positioned at zone center
       const group = new THREE.Group();
       group.position.set(...config.position);
       group.userData.type = config.type;
       scene.add(group);
-      zoneGroups.set(config.type, group);
+      if (interactive) zoneGroups.set(config.type, group);
 
       // ── Fallback cube (visible immediately) ──
       const [fw, fh, fd] = config.fallbackSize;
@@ -323,7 +325,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
       fallbackMesh.userData.type    = config.type;
       fallbackMesh.userData.isFallback = true;
       group.add(fallbackMesh);
-      clickableMeshes.push(fallbackMesh);
+      if (interactive) clickableMeshes.push(fallbackMesh);
 
       // ── Label sprite ──
       const sprite = makeLabelSprite(config.label);
@@ -356,7 +358,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
             model.rotation.set(...config.rotation);
           }
 
-          // Tag every node with type, register meshes for raycasting
+          // Tag every node with type, register meshes for raycasting (interactive only)
           model.userData.type = config.type;
           model.traverse(child => {
             child.userData.type = config.type;
@@ -364,7 +366,7 @@ export function HomeScene({ onObjectClick, onExit, playerName, playerColor }: Pr
             if (mesh.isMesh) {
               mesh.castShadow    = true;
               mesh.receiveShadow = true;
-              clickableMeshes.push(mesh);
+              if (interactive) clickableMeshes.push(mesh);
             }
           });
 

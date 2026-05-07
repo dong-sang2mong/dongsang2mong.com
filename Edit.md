@@ -230,6 +230,55 @@ https://your-domain.com/admin (배포 후)
 | Project 페이지 헤더 | `src/app/pages/Project.tsx` |
 | Playground 페이지 헤더 | `src/app/pages/Playground.tsx` |
 
+### 5-4. Playground 게시판 카테고리 추가/제거
+
+**파일:** `src/app/config/playgroundCategories.ts` (이 파일 하나만 수정하면 됩니다)
+
+이상헌 / 이동현 탭의 카테고리(Notice, C.S, Life, Research, Running 등)를 작성자별로 따로 관리합니다.
+
+```ts
+export const PLAYGROUND_CATEGORIES = {
+  sangheon: [
+    { key: 'notice',   label: 'Notice'   },
+    { key: 'cs',       label: 'C.S'      },
+    { key: 'life',     label: 'Life'     },
+    { key: 'research', label: 'Research' },
+    { key: 'running',  label: 'Running'  },   // ← 이상헌 전용 카테고리
+  ],
+  donghyeon: [
+    { key: 'notice',   label: 'Notice'   },
+    { key: 'cs',       label: 'C.S'      },
+    { key: 'life',     label: 'Life'     },
+    { key: 'research', label: 'Research' },
+    // ← 여기에 항목을 추가/제거하면 이동현 탭에만 반영됩니다
+  ],
+} as const;
+```
+
+**규칙:**
+- `key`: 영문 소문자 식별자 (DB에 저장되는 값, 변경 시 기존 글의 카테고리 표시가 깨질 수 있음)
+- `label`: 화면에 표시되는 텍스트 (자유롭게 수정 가능)
+- `as const`로 인해 TypeScript 타입(`PostSubCategory`)에 자동 반영됩니다 — 별도 type 파일 수정 불필요
+- 변경 사항은 `/playground` 웹 페이지와 3D 공간의 PlaygroundOverlay 양쪽에 동시 반영됨
+
+**예시 — 이동현 탭에 'Photo' 카테고리 추가:**
+
+```ts
+  donghyeon: [
+    { key: 'notice',   label: 'Notice'   },
+    { key: 'cs',       label: 'C.S'      },
+    { key: 'life',     label: 'Life'     },
+    { key: 'research', label: 'Research' },
+    { key: 'photo',    label: 'Photo'    },   // ← 이 줄 추가
+  ],
+```
+
+**예시 — 이상헌 탭에서 'Running' 제거:**
+
+해당 줄을 삭제하기만 하면 됩니다. 단, 기존에 `running` 카테고리로 작성된 글은 DB에 남아있으므로 필요 시 관리자 페이지나 Firestore에서 직접 정리하세요.
+
+> **주의:** `general`은 Guest 탭 글의 기본 카테고리로 코드 내부에서 사용됩니다. `PLAYGROUND_CATEGORIES`에 넣지 마세요. Guest 탭에는 카테고리 선택 UI가 없습니다.
+
 ---
 
 ## 6. 3D 공간 관련 파일
@@ -342,7 +391,8 @@ Firebase Console에서 프로젝트를 변경할 경우 이 파일의 `firebaseC
 src/
 ├── app/
 │   ├── config/
-│   │   └── modelConfig.ts      ← 3D 오브젝트 배치 설정
+│   │   ├── modelConfig.ts      ← 3D 오브젝트 배치 설정
+│   │   └── playgroundCategories.ts ← 게시판 카테고리 (작성자별)
 │   ├── data/
 │   │   └── aboutData.ts        ← About 정적 데이터 (팀원 소개 등)
 │   ├── components/
@@ -396,6 +446,7 @@ public/
 | 헤더 로고 · 메뉴 · 푸터 | `src/app/components/Layout.tsx` |
 | Gallery/Project 콘텐츠 | `/admin` 페이지에서 관리 |
 | 게시판 글 | `/playground` 페이지에서 직접 작성 |
+| 게시판 카테고리 (작성자별) | `src/app/config/playgroundCategories.ts` |
 | 3D 오브젝트 위치 · 라벨 | `src/app/config/modelConfig.ts` |
 | 3D 모델 파일 교체 | `public/models/*.glb` |
 | 3D 씬 동작 수정 | `src/app/components/HomeScene.tsx` |

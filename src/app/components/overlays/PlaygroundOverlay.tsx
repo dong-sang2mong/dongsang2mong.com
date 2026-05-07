@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { X, Plus, ChevronLeft, Pencil, Trash2, MessageSquare, Image } from 'lucide-react';
 import { dataStore } from '../../store/dataStore';
 import type { PostSubCategory, AdminKey } from '../../types';
+import { PLAYGROUND_CATEGORIES, type PlaygroundAuthorTab } from '../../config/playgroundCategories';
 import { usePosts, addPost, updatePost, deletePost, type Post } from '../../../lib/posts';
 import { useComments, addComment, deleteComment, type Comment } from '../../../lib/comments';
 
@@ -14,20 +15,12 @@ type SubTabKey = PostSubCategory | 'all_sub';
 const ADMIN_LABELS: Record<AdminKey, string> = { sangheon: '이상헌', donghyeon: '이동현' };
 const AUTHOR_BY_TAB: Record<'sangheon' | 'donghyeon', string> = { sangheon: '이상헌', donghyeon: '이동현' };
 
-const SUB_CATS: { key: SubTabKey; label: string }[] = [
-  { key: 'notice',   label: 'Notice'   },
-  { key: 'all_sub',  label: 'All'      },
-  { key: 'cs',       label: 'C.S'      },
-  { key: 'life',     label: 'Life'     },
-  { key: 'research', label: 'Research' },
-];
+const ALL_SUB_TAB = { key: 'all_sub' as const, label: 'All' };
 
-const FORM_CATS: { key: PostSubCategory; label: string }[] = [
-  { key: 'notice',   label: 'Notice'   },
-  { key: 'cs',       label: 'C.S'      },
-  { key: 'life',     label: 'Life'     },
-  { key: 'research', label: 'Research' },
-];
+/** 필터용 서브탭 = 'All' + 작성자별 카테고리 */
+function subTabsFor(author: PlaygroundAuthorTab): { key: SubTabKey; label: string }[] {
+  return [ALL_SUB_TAB, ...PLAYGROUND_CATEGORIES[author]];
+}
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '9px 12px',
@@ -253,6 +246,8 @@ export function PlaygroundOverlay({ onClose }: Props) {
   });
 
   const isAdminTab = tab === 'sangheon' || tab === 'donghyeon';
+  const currentSubCats  = isAdminTab ? subTabsFor(tab as PlaygroundAuthorTab)             : [];
+  const currentFormCats = isAdminTab ? PLAYGROUND_CATEGORIES[tab as PlaygroundAuthorTab]  : [];
 
   // ── 탭 변경 ─────────────────────────────────────────────────────────────────
   const changeTab = (t: TabType) => {
@@ -441,7 +436,7 @@ export function PlaygroundOverlay({ onClose }: Props) {
       {/* 서브 탭 */}
       {isAdminTab && viewMode === 'list' && (
         <div style={{ display: 'flex', gap: 4, padding: '8px 24px', borderBottom: '1px solid #1e1e3a' }}>
-          {SUB_CATS.map(sc => (
+          {currentSubCats.map(sc => (
             <button key={sc.key} onClick={() => setSubCat(sc.key)} style={{
               padding: '4px 12px', fontSize: 12, borderRadius: 99, cursor: 'pointer',
               background: subCat === sc.key ? '#1e1e4e' : 'transparent',
@@ -551,7 +546,7 @@ export function PlaygroundOverlay({ onClose }: Props) {
               <div style={{ marginBottom: 12 }}>
                 <label style={{ fontSize: 12, color: '#94a3b8', display: 'block', marginBottom: 4 }}>카테고리</label>
                 <select value={formSubCat} onChange={e => setFormSubCat(e.target.value as PostSubCategory)} style={{ ...inputStyle, cursor: 'pointer' }}>
-                  {FORM_CATS.map(sc => <option key={sc.key} value={sc.key}>{sc.label}</option>)}
+                  {currentFormCats.map(sc => <option key={sc.key} value={sc.key}>{sc.label}</option>)}
                 </select>
               </div>
             )}

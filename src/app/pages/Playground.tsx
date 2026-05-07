@@ -4,6 +4,7 @@ import { Plus, ChevronLeft, Pencil, Trash2, MessageSquare, Image, X } from 'luci
 import { dataStore } from '../store/dataStore';
 import { AdminAuth } from '../components/AdminAuth';
 import type { PostSubCategory, AdminKey } from '../types';
+import { PLAYGROUND_CATEGORIES, type PlaygroundAuthorTab } from '../config/playgroundCategories';
 import { usePosts, addPost, updatePost, deletePost, type Post } from '../../lib/posts';
 import { useComments, addComment, deleteComment, type Comment } from '../../lib/comments';
 
@@ -17,13 +18,13 @@ const MAIN_TABS: { key: TabType; label: string }[] = [
   { key: 'donghyeon', label: '이동현' },
   { key: 'guest',     label: 'Guest' },
 ];
-const SUB_TABS: { key: SubTabKey; label: string }[] = [
-  { key: 'all_sub',  label: 'All'      },
-  { key: 'notice',   label: 'Notice'   },
-  { key: 'cs',       label: 'C.S'      },
-  { key: 'life',     label: 'Life'     },
-  { key: 'research', label: 'Research' },
-];
+
+const ALL_SUB_TAB = { key: 'all_sub' as const, label: 'All' };
+
+/** 필터용 서브탭 = 'All' + 작성자별 카테고리 */
+function subTabsFor(author: PlaygroundAuthorTab): { key: SubTabKey; label: string }[] {
+  return [ALL_SUB_TAB, ...PLAYGROUND_CATEGORIES[author]];
+}
 
 const TAB_TO_AUTHOR: Record<'sangheon' | 'donghyeon', string> = {
   sangheon: '이상헌', donghyeon: '이동현',
@@ -212,6 +213,8 @@ export function Playground() {
   const [pendingAction, setPendingAction] = useState<'create' | 'edit' | 'delete' | null>(null);
 
   const isAdminTab = tab === 'sangheon' || tab === 'donghyeon';
+  const currentSubTabs  = isAdminTab ? subTabsFor(tab as PlaygroundAuthorTab)        : [];
+  const currentFormCats = isAdminTab ? PLAYGROUND_CATEGORIES[tab as PlaygroundAuthorTab] : [];
 
   // activePost를 실시간 posts와 동기화
   useEffect(() => {
@@ -395,7 +398,7 @@ export function Playground() {
         {isAdminTab && view === 'list' && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
             className="flex gap-2 pt-3 pb-4 border-b border-zinc-100 overflow-hidden">
-            {SUB_TABS.map(s => (
+            {currentSubTabs.map(s => (
               <button key={s.key} onClick={() => setSubTab(s.key)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${subTab === s.key ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'text-zinc-500 hover:bg-zinc-100 border border-transparent'}`}>
                 {s.label}
@@ -501,7 +504,7 @@ export function Playground() {
               <label className="block text-xs font-medium text-zinc-500 mb-1.5">카테고리</label>
               <select value={formSubCat} onChange={e => setFormSubCat(e.target.value as PostSubCategory)}
                 className="w-full px-4 py-2.5 border border-zinc-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white">
-                {SUB_TABS.filter(s => s.key !== 'all_sub').map(s => (
+                {currentFormCats.map(s => (
                   <option key={s.key} value={s.key}>{s.label}</option>
                 ))}
               </select>

@@ -1,7 +1,8 @@
 import type { OverlayType } from '../types';
 
 export interface ModelConfig {
-  type: OverlayType;
+  /** Overlay type for clickable zones; arbitrary id for decorative items */
+  type: OverlayType | string;
   label: string;
 
   /** GLB path relative to /public */
@@ -21,6 +22,9 @@ export interface ModelConfig {
   /** Shown immediately while GLB loads (and kept on load failure) */
   fallbackColor: number;
   fallbackSize: [number, number, number];
+
+  /** When false, model is decorative — not clickable and no hover highlight. Defaults to true. */
+  interactive?: boolean;
 }
 
 export const MODEL_CONFIGS: ModelConfig[] = [
@@ -95,15 +99,16 @@ export const MODEL_CONFIGS: ModelConfig[] = [
     fallbackColor: 0x9370db,
     fallbackSize: [0.7, 0.7, 0.7],
   },
-  /*(+)*/
+  // Decorative sign in front of the guestbook — label shows a message
   {
-    type: '11',
-    label: '표지판',
-    path: '/models/ee.glb',
-    position: [0, 0, -2],
+    type: 'sign',
+    label: '-공사중-',
+    path: '/models/sign.glb',
+    position: [0, 0, -5],
     scale: 1,
-    labelOffset: 4,
-    fallbackColor: 0xd46b9a,
-    fallbackSize: [1, 1, 1],
+    labelOffset: 3,
+    fallbackColor: 0xc8a060,
+    fallbackSize: [1, 2, 0.2],
+    interactive: false,
   },
 ];
