@@ -38,9 +38,9 @@ export function ContactOverlay({ onClose }: Props) {
           <div>
             <h3 style={{ fontSize: 15, fontWeight: 600, marginBottom: 20, color: '#6366f1' }}>연락처 정보</h3>
             {[
-              { label: '이메일', value: 'contact@dongsang.com' },
-              { label: '전화',   value: '02-1234-5678' },
-              { label: '주소',   value: '서울특별시 강남구' },
+              { label: '이메일', value: 'dhlee9255@naver.com' },
+              { label: '전화',   value: '010-6641-9255' },
+              { label: '주소',   value: '서울특별시 관악구' },
             ].map(({ label, value }) => (
               <div key={label} style={{ marginBottom: 16 }}>
                 <p style={{ fontSize: 12, color: '#555', marginBottom: 4 }}>{label}</p>
