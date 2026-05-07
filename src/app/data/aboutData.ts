@@ -18,10 +18,10 @@ export const teamMembers: TeamMember[] = [
   {
     name: '이상헌',
     role: 'Co-Founder',
-    imageUrl: '/images/team/lee-sangheon.jpg',
+    imageUrl: '/images/team/laura-cros-WmLT_IyZ1e8-unsplash.jpg',
     keywords: ['개발', '구현', 'AI'],
     description:
-      '기술로 세상을 읽고 표현하는 것을 즐깁니다. 코드 한 줄 한 줄에 의미를 담으려 하고, 새로운 구조를 설계하는 과정에서 가장 큰 즐거움을 느낍니다. 이 공간을 통해 생각을 정리하고, 만들어가는 과정을 나눕니다.',
+      '하고 싶은거만 합니다.',
   },
   {
     name: '이동현',
