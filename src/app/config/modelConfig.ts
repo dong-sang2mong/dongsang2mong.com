@@ -105,7 +105,7 @@ export const MODEL_CONFIGS: ModelConfig[] = [
     label: '-공사중-',
     path: '/models/sign.glb',
     position: [0, 0, -5],
-    scale: 1,
+    scale: 0.1,
     labelOffset: 3,
     fallbackColor: 0xc8a060,
     fallbackSize: [1, 2, 0.2],
