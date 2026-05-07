@@ -95,4 +95,15 @@ export const MODEL_CONFIGS: ModelConfig[] = [
     fallbackColor: 0x9370db,
     fallbackSize: [0.7, 0.7, 0.7],
   },
+  /*(+)*/
+  {
+    type: '11',
+    label: '표지판',
+    path: '/models/ee.glb',
+    position: [0, 0, -2],
+    scale: 1,
+    labelOffset: 4,
+    fallbackColor: 0xd46b9a,
+    fallbackSize: [1, 1, 1],
+  },
 ];
