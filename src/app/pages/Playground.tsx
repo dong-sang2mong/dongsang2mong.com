@@ -240,6 +240,15 @@ export function Playground() {
     if (tab === 'sangheon')  return p.author === '이상헌' && (subTab === 'all_sub' || p.category === subTab);
     if (tab === 'donghyeon') return p.author === '이동현' && (subTab === 'all_sub' || p.category === subTab);
     return false;
+  })
+  .sort((a, b) => {
+    // ALL 탭일 때만 notice 우선
+    if (tab === 'all') {
+      if (a.category === 'notice' && b.category !== 'notice') return -1;
+      if (a.category !== 'notice' && b.category === 'notice') return 1;
+    }
+    
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
   });
 
   const goList = () => {
