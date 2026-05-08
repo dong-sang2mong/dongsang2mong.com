@@ -21,7 +21,7 @@ export const teamMembers: TeamMember[] = [
     imageUrl: '/images/team/sangheon2.jpg',
     keywords: ['개발', '구현', 'AI'],
     description:
-      '하고 싶은거만 합니다..',
+      '하고 싶은거만 합니다.',
   },
   {
     name: '이동현',
