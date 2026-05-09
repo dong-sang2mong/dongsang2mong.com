@@ -242,11 +242,8 @@ export function Playground() {
     return false;
   })
   .sort((a, b) => {
-    // ALL 탭일 때만 notice 우선
-    if (tab === 'all') {
-      if (a.category === 'notice' && b.category !== 'notice') return -1;
-      if (a.category !== 'notice' && b.category === 'notice') return 1;
-    }
+    if (a.category === 'notice' && b.category !== 'notice') return -1;
+    if (a.category !== 'notice' && b.category === 'notice') return 1;
     
     return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
   });
