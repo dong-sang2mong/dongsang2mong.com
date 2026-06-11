@@ -38,35 +38,34 @@ export function Project() {
     <div className="max-w-6xl mx-auto px-6 py-20 w-full">
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-16">
-        <p className="text-xs font-semibold tracking-widest text-indigo-500 mb-3">WORK</p>
+        <p className="text-xs font-semibold tracking-widest text-[var(--accent)] mb-3">WORK</p>
         <h1 className="text-5xl font-bold tracking-tight mb-5">프로젝트</h1>
-        <p className="text-zinc-500 text-lg max-w-xl">함께 만들어온 작업들의 기록입니다.</p>
       </motion.div>
 
       {loading ? (
-        <p className="text-zinc-400 text-sm">불러오는 중...</p>
+        <p className="text-[var(--sub)] text-sm">불러오는 중...</p>
       ) : projects.length === 0 ? (
-        <p className="text-zinc-400 text-sm">등록된 프로젝트가 없습니다</p>
+        <p className="text-[var(--sub)] text-sm">등록된 프로젝트가 없습니다</p>
       ) : (
         <div>
           {projects.map((p, i) => (
             <motion.div key={p.id}
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-              className="flex items-start gap-6 py-8 border-b border-zinc-100 cursor-pointer group hover:bg-zinc-50 -mx-4 px-4 rounded-xl transition-colors"
+              className="flex items-start gap-6 py-8 border-b border-[var(--line)] cursor-pointer group hover:bg-[var(--panel)] -mx-4 px-4 rounded-xl transition-colors"
               onClick={() => openDetail(p)}>
               {p.imageUrls[0] && (
                 <img src={p.imageUrls[0]} alt={p.title} className="w-24 h-24 object-cover rounded-xl shrink-0" />
               )}
               <div className="flex-1 min-w-0">
-                <h2 className="text-xl font-semibold tracking-tight mb-2 group-hover:text-indigo-600 transition-colors">{p.title}</h2>
-                <p className="text-zinc-500 leading-relaxed text-sm mb-3 line-clamp-2">{p.summary}</p>
+                <h2 className="text-xl font-semibold tracking-tight mb-2 group-hover:text-[var(--accent)] transition-colors">{p.title}</h2>
+                <p className="text-[var(--sub)] leading-relaxed text-sm mb-3 line-clamp-2">{p.summary}</p>
                 {p.links.length > 0 && (
-                  <span className="inline-flex items-center gap-1 text-xs text-indigo-400">
+                  <span className="inline-flex items-center gap-1 text-xs text-[var(--accent)]">
                     <ExternalLink size={11} />{p.links.length}개 링크
                   </span>
                 )}
               </div>
-              <span className="text-xs text-zinc-400 shrink-0 mt-1">
+              <span className="text-xs text-[var(--sub)] shrink-0 mt-1">
                 {new Date(p.createdAt).toLocaleDateString('ko-KR')}
               </span>
             </motion.div>
@@ -125,33 +124,33 @@ export function Project() {
                 <div className="flex justify-between items-start mb-5">
                   <div>
                     <h2 className="text-2xl font-bold mb-1">{selected.title}</h2>
-                    <p className="text-zinc-400 text-sm">{new Date(selected.createdAt).toLocaleDateString('ko-KR')}</p>
+                    <p className="text-[var(--sub)] text-sm">{new Date(selected.createdAt).toLocaleDateString('ko-KR')}</p>
                   </div>
-                  <button onClick={closeDetail} className="p-2 hover:bg-zinc-100 rounded-lg transition-colors">
-                    <X size={18} className="text-zinc-500" />
+                  <button onClick={closeDetail} className="p-2 hover:bg-[var(--panel)] rounded-lg transition-colors">
+                    <X size={18} className="text-[var(--sub)]" />
                   </button>
                 </div>
 
                 {selected.summary && (
-                  <p className="text-zinc-700 font-medium leading-relaxed mb-5">{selected.summary}</p>
+                  <p className="text-[var(--ink)] font-medium leading-relaxed mb-5">{selected.summary}</p>
                 )}
 
                 {selected.content && (
-                  <div className="text-zinc-600 text-sm leading-relaxed whitespace-pre-wrap border-t border-zinc-100 pt-5 mb-5">
+                  <div className="text-[var(--ink)]/80 text-sm leading-relaxed whitespace-pre-wrap border-t border-[var(--line)] pt-5 mb-5">
                     {selected.content}
                   </div>
                 )}
 
                 {/* 이미지 썸네일 스트립 (이미지가 2장 이상일 때) */}
                 {selected.imageUrls.length > 1 && (
-                  <div className="flex gap-2 overflow-x-auto pb-2 mb-5 border-t border-zinc-100 pt-5">
+                  <div className="flex gap-2 overflow-x-auto pb-2 mb-5 border-t border-[var(--line)] pt-5">
                     {selected.imageUrls.map((url, i) => (
                       <img
                         key={i}
                         src={url}
                         alt={`image-${i + 1}`}
                         className={`w-20 h-20 object-cover rounded-lg shrink-0 cursor-zoom-in transition-all
-                          ${i === imgIdx ? 'ring-2 ring-indigo-400 opacity-100' : 'opacity-60 hover:opacity-100'}`}
+                          ${i === imgIdx ? 'ring-2 ring-[var(--accent)] opacity-100' : 'opacity-60 hover:opacity-100'}`}
                         onClick={() => { setImgIdx(i); setLightboxUrl(url); }}
                       />
                     ))}
@@ -159,10 +158,10 @@ export function Project() {
                 )}
 
                 {selected.links.length > 0 && (
-                  <div className="flex flex-wrap gap-3 border-t border-zinc-100 pt-4">
+                  <div className="flex flex-wrap gap-3 border-t border-[var(--line)] pt-4">
                     {selected.links.map((link, i) => (
                       <a key={i} href={link} target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm text-indigo-500 hover:underline">
+                        className="inline-flex items-center gap-1.5 text-sm text-[var(--accent)] hover:underline">
                         <ExternalLink size={13} />
                         {selected.links.length > 1 ? `링크 ${i + 1}` : '바로가기'}
                       </a>

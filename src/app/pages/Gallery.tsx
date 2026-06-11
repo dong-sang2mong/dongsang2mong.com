@@ -12,15 +12,14 @@ export function Gallery() {
 
       {/* About 페이지와 동일한 hero 구조 */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-14">
-        <p className="text-xs font-semibold tracking-widest text-indigo-500 mb-3">GALLERY</p>
+        <p className="text-xs font-semibold tracking-widest text-[var(--accent)] mb-3">GALLERY</p>
         <h1 className="text-5xl font-bold tracking-tight mb-5">갤러리</h1>
-        <p className="text-zinc-500 text-lg max-w-xl">함께한 순간들을 담았습니다.</p>
       </motion.div>
 
       {loading ? (
-        <p className="text-zinc-400 text-sm">불러오는 중...</p>
+        <p className="text-[var(--sub)] text-sm">불러오는 중...</p>
       ) : items.length === 0 ? (
-        <div className="text-zinc-300">
+        <div className="text-[var(--line)]">
           <Image size={40} strokeWidth={1} className="mb-3" />
           <p className="text-sm">업로드된 사진이 없습니다</p>
         </div>
@@ -54,11 +53,11 @@ export function Gallery() {
               <div className="p-6 flex justify-between items-start">
                 <div>
                   <h3 className="font-semibold text-lg mb-1">{selected.title}</h3>
-                  {selected.description && <p className="text-zinc-500 text-sm mb-2">{selected.description}</p>}
-                  <p className="text-zinc-400 text-xs">{new Date(selected.createdAt).toLocaleDateString('ko-KR')}</p>
+                  {selected.description && <p className="text-[var(--sub)] text-sm mb-2">{selected.description}</p>}
+                  <p className="text-[var(--sub)] text-xs">{new Date(selected.createdAt).toLocaleDateString('ko-KR')}</p>
                 </div>
-                <button onClick={() => setSelected(null)} className="p-2 hover:bg-zinc-100 rounded-lg transition-colors">
-                  <X size={18} className="text-zinc-500" />
+                <button onClick={() => setSelected(null)} className="p-2 hover:bg-[var(--panel)] rounded-lg transition-colors">
+                  <X size={18} className="text-[var(--sub)]" />
                 </button>
               </div>
             </motion.div>

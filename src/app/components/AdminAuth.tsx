@@ -9,8 +9,8 @@ interface Props {
 
 const s: React.CSSProperties = {
   width: '100%', padding: '9px 12px',
-  background: '#0f0f1a', border: '1px solid #2d2d4e',
-  color: '#e2e8f0', borderRadius: 8, fontSize: 14,
+  background: '#fff', border: '1px solid var(--line)',
+  color: 'var(--ink)', borderRadius: 0, fontSize: 14,
   marginBottom: 8,
 };
 

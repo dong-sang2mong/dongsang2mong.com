@@ -1,74 +1,13 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+@import './site.css';
 
-/* ── Overlay shared styles ─────────────────────────────────────── */
-.overlay-panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  color: #e2e8f0;
-  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-}
-
-.overlay-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 28px;
-  border-bottom: 1px solid #1e1e3a;
-  flex-shrink: 0;
-}
-
-.overlay-close-btn {
-  background: transparent;
-  border: none;
-  color: #555;
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  transition: color 0.15s, background 0.15s;
-}
-.overlay-close-btn:hover {
-  color: #e2e8f0;
-  background: rgba(255,255,255,0.07);
-}
-
-.overlay-btn-primary {
-  padding: 8px 20px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: opacity 0.2s;
-  display: inline-flex;
-  align-items: center;
-}
-.overlay-btn-primary:hover { opacity: 0.88; }
-.overlay-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-
-.overlay-btn-secondary {
-  padding: 8px 20px;
-  background: transparent;
-  color: #94a3b8;
-  border: 1px solid #2d2d4e;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.2s;
-}
-.overlay-btn-secondary:hover { background: rgba(255,255,255,0.05); }
-
+/* ── Admin 인증 모달 (AdminAuth.tsx) ─────────────────────────── */
 .pw-modal-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,16 +16,39 @@
 }
 
 .pw-modal {
-  background: #12121f;
-  border: 1px solid #2d2d4e;
-  border-radius: 16px;
+  background: var(--paper, #f2efe8);
+  border: 1px solid var(--line, #d8d2c2);
   padding: 28px 32px;
   min-width: 320px;
-  color: #e2e8f0;
+  color: var(--ink, #16140f);
 }
 
-/* Landing star twinkle */
-@keyframes twinkle {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.8); }
+.overlay-btn-primary {
+  padding: 8px 20px;
+  background: var(--ink, #16140f);
+  color: var(--paper, #f2efe8);
+  border: 1px solid var(--ink, #16140f);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+.overlay-btn-primary:hover { background: var(--accent, #ff4d00); border-color: var(--accent, #ff4d00); color: #fff; }
+.overlay-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.overlay-btn-secondary {
+  padding: 8px 20px;
+  background: transparent;
+  color: var(--sub, #6f6a5e);
+  border: 1px solid var(--line, #d8d2c2);
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay-btn-secondary:hover { border-color: var(--ink, #16140f); color: var(--ink, #16140f); }

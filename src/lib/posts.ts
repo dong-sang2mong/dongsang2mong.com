@@ -10,7 +10,10 @@ import { db, storage } from './firebase';
 export interface Post {
   id: string;
   title: string;
+  /** 플레인 텍스트 (목록 미리보기 / 레거시 글 본문) */
   content: string;
+  /** 리치 에디터(TipTap) HTML — 있으면 이걸 본문으로 렌더 */
+  contentHtml: string;
   /** "이상헌" | "이동현" | "guest" */
   author: string;
   authorName: string;
@@ -58,15 +61,17 @@ async function uploadFiles(files: File[]): Promise<{ imageUrls: string[]; storag
 }
 
 export async function addPost(
-  data: Omit<Post, 'id' | 'createdAt' | 'updatedAt' | 'imageUrls' | 'storagePaths'>,
+  data: Omit<Post, 'id' | 'createdAt' | 'updatedAt' | 'imageUrls' | 'storagePaths'>
+    & Partial<Pick<Post, 'imageUrls' | 'storagePaths'>>,
   files: File[] = [],
 ): Promise<string> {
   try {
     const { imageUrls, storagePaths } = await uploadFiles(files);
+    const extra = data as Partial<Pick<Post, 'imageUrls' | 'storagePaths'>>;
     const docRef = await addDoc(collection(db, COL), {
       ...data,
-      imageUrls,
-      storagePaths,
+      imageUrls: [...(extra.imageUrls ?? []), ...imageUrls],
+      storagePaths: [...(extra.storagePaths ?? []), ...storagePaths],
       createdAt: serverTimestamp(),
     });
     return docRef.id;
@@ -117,6 +122,7 @@ export function usePosts() {
             id:          d.id,
             title:       v.title        ?? '',
             content:     v.content      ?? '',
+            contentHtml: v.contentHtml  ?? '',
             author:      v.author       ?? 'guest',
             authorName:  v.authorName   ?? '익명',
             category:    v.category     ?? 'general',

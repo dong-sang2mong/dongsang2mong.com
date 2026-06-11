@@ -32,24 +32,24 @@ export function Contact() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-20">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-16">
-        <p className="text-xs font-semibold tracking-widest text-indigo-500 mb-3">CONTACT</p>
+        <p className="text-xs font-semibold tracking-widest text-[var(--accent)] mb-3">CONTACT</p>
         <h1 className="text-5xl font-bold tracking-tight">연락하기</h1>
       </motion.div>
 
       <div className="grid md:grid-cols-5 gap-16">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="md:col-span-2">
-          <p className="text-sm text-zinc-500 leading-relaxed mb-10">
+          <p className="text-sm text-[var(--sub)] leading-relaxed mb-10">
             프로젝트 협업이나 궁금한 점이 있으시면 언제든 연락주세요.
           </p>
           <div className="space-y-6">
             {CONTACT_INFO.map(({ icon: Icon, label, value }) => (
               <div key={label} className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center shrink-0">
-                  <Icon size={16} className="text-indigo-500" />
+                <div className="w-10 h-10 bg-[var(--panel)] rounded-xl flex items-center justify-center shrink-0">
+                  <Icon size={16} className="text-[var(--accent)]" />
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-400 mb-0.5">{label}</p>
-                  <p className="text-sm font-medium text-zinc-800">{value}</p>
+                  <p className="text-xs text-[var(--sub)] mb-0.5">{label}</p>
+                  <p className="text-sm font-medium text-[var(--ink)]">{value}</p>
                 </div>
               </div>
             ))}
@@ -60,23 +60,23 @@ export function Contact() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-zinc-500 mb-1.5">이름</label>
+                <label className="block text-xs font-medium text-[var(--sub)] mb-1.5">이름</label>
                 <input type="text" value={name} onChange={e => setName(e.target.value)} required placeholder="홍길동"
-                  className="w-full px-4 py-3 border border-zinc-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+                  className="w-full px-4 py-3 border border-[var(--line)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-shadow" />
               </div>
               <div>
-                <label className="block text-xs font-medium text-zinc-500 mb-1.5">이메일</label>
+                <label className="block text-xs font-medium text-[var(--sub)] mb-1.5">이메일</label>
                 <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="hello@example.com"
-                  className="w-full px-4 py-3 border border-zinc-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+                  className="w-full px-4 py-3 border border-[var(--line)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-shadow" />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-500 mb-1.5">메시지</label>
+              <label className="block text-xs font-medium text-[var(--sub)] mb-1.5">메시지</label>
               <textarea value={message} onChange={e => setMessage(e.target.value)} required rows={7} placeholder="메시지를 입력하세요..."
-                className="w-full px-4 py-3 border border-zinc-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none transition-shadow" />
+                className="w-full px-4 py-3 border border-[var(--line)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none transition-shadow" />
             </div>
             <button type="submit" disabled={sending}
-              className="w-full py-3.5 bg-zinc-900 text-white font-medium rounded-lg hover:bg-zinc-700 transition-colors disabled:opacity-50">
+              className="w-full py-3.5 bg-[var(--ink)] text-white font-medium rounded-lg hover:bg-[var(--accent)] transition-colors disabled:opacity-50">
               {sending ? '전송 중...' : '전송하기'}
             </button>
           </form>
