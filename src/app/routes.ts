@@ -10,6 +10,7 @@ import { Contact } from "./pages/Contact";
 import { About } from "./pages/About";
 import { Playground } from "./pages/Playground";
 import { Admin } from "./pages/Admin";
+import { Friend } from "./pages/Friend";
 
 export const router = createBrowserRouter([
   {
@@ -26,6 +27,8 @@ export const router = createBrowserRouter([
       { path: "contact",    Component: Contact      },
       { path: "about",      Component: About        },
       { path: "playground", Component: Playground   },
+      // 상헌·동현 전용 — 성현이 플래너 진행상황/응원. nav에는 노출하지 않음(직접 URL로만 접근).
+      { path: "friend",     Component: Friend       },
     ],
   },
   {

@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/planner/admin", "destination": "/friend" },
+    { "source": "/planner", "destination": "https://seonghyeon-planner.vercel.app/planner" },
+    { "source": "/planner/(.*)", "destination": "https://seonghyeon-planner.vercel.app/planner/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
